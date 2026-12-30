@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+
+{% block title %}Gallery - VidsnapAI{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/gallery.css') }}">
+{% endblock %}
+
+{% block content %}
+<div class="container gallery-container">
+    <h1 class="gallery-title">Reel Gallery</h1>
+    {% if reels %}
+    <div class="gallery-grid">
+        {% for reel in reels %}
+        <div class="gallery-item">
+            <div class="reel-card">
+                <div class="reel-thumbnail">
+                    <video controls playsinline preload="metadata" src="{{ url_for('static', filename='reels/' + reel.name) }}?v={{ reel.v }}">
+                        Your browser does not support the video tag.
+                    </video>
+                </div>
+                <div class="reel-info">
+                    <h3>Reel {{ loop.index }}</h3>
+                    <p>{{ reel.name }}</p>
+                    <a class="btn btn-sm btn-outline-primary mt-2" href="{{ url_for('static', filename='reels/' + reel.name) }}?v={{ reel.v }}" download>Download Reel</a>
+                </div>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+    {% else %}
+    <p class="text-center text-muted">No reels generated yet. <a href="/create">Create your first reel</a>.</p>
+    {% endif %}
+</div>
+{% endblock %}
